@@ -51,6 +51,9 @@ class SpecError(Exception):
     pass
 
 
+DRAWINGS = json.loads((Path(__file__).resolve().parents[1] / "drawings.json").read_text(encoding="utf-8"))
+
+
 def emu(inches):
     return round(inches * 914400)
 
@@ -83,17 +86,55 @@ def check_spec(spec):
                 raise SpecError(f"{where}: unknown decor set: {ref}")
         used = [layout.get("background", "bg1")]
         used += [h.get("color", "tx1") for h in layout["placeholders"]]
-        used += [s["fill"] for s in decor_of(spec, layout)]
+        for s in items_of(spec, layout):
+            if s["shape"] == "drawing" and s["name"] not in DRAWINGS:
+                raise SpecError(f"{where}: unknown drawing '{s['name']}' (choose from: {', '.join(DRAWINGS)})")
+        used += [s[k] for s in decor_of(spec, layout) for k in ("fill", "line") if s.get(k, "none") != "none"]
         for color in used:
             if color not in known:
                 raise SpecError(f"{where}: '{color}' is not a theme color")
 
 
+def items_of(spec, layout):
+    return [s for ref in layout.get("decor", []) for s in spec["decor"][ref]] + layout.get("shapes", [])
+
+
+def place(drawing, part):
+    """One part of a library drawing, scaled and moved to where the drawing sits on the slide."""
+    source = DRAWINGS[drawing["name"]]
+    scale = drawing["w"] / source["size"][0]
+    flip = drawing.get("flip", False)
+    roles = {"main": drawing.get("main", "accent2"), "ink": drawing.get("ink", "tx1"), "paper": drawing.get("paper", "bg1")}
+    s = {"line": "ink", "width": 1.5, **part}
+    for key in ("fill", "line"):
+        s[key] = roles.get(s.get(key, "none"), s.get(key, "none"))
+
+    def across(x, w=0):
+        return round(drawing["x"] + scale * (source["size"][0] - x - w if flip else x), 4)
+
+    if "points" in part:
+        s["points"] = [[across(x), round(drawing["y"] + scale * y, 4)] for x, y in part["points"]]
+        return s
+    return {**s, "x": across(part["x"], part["w"]), "y": round(drawing["y"] + scale * part["y"], 4),
+            "w": round(part["w"] * scale, 4), "h": round(part["h"] * scale, 4)}
+
+
+def with_bounds(s):
+    """A path's box, taken from its points."""
+    if "points" not in s:
+        return s
+    xs, ys = [p[0] for p in s["points"]], [p[1] for p in s["points"]]
+    return {**s, "x": min(xs), "y": min(ys), "w": max(xs) - min(xs), "h": max(ys) - min(ys)}
+
+
 def decor_of(spec, layout):
-    """Decorative shapes of a layout, back to front, with pencils expanded."""
-    items = [s for ref in layout.get("decor", []) for s in spec["decor"][ref]] + layout.get("shapes", [])
+    """Decorative shapes of a layout, back to front, with drawings and pencils expanded."""
     result = []
-    for s in items:
+    for s in items_of(spec, layout):
+        if s["shape"] == "drawing":
+            result += [with_bounds(place(s, part)) for part in DRAWINGS[s["name"]]["parts"]]
+            continue
+        s = with_bounds(s)
         if s["shape"] != "pencil":
             result.append(s)
             continue
@@ -113,12 +154,39 @@ def xfrm(s):
     return f'<a:xfrm><a:off x="{emu(s["x"])}" y="{emu(s["y"])}"/><a:ext cx="{emu(s["w"])}" cy="{emu(s["h"])}"/></a:xfrm>'
 
 
+def path_xml(s):
+    """Custom geometry through the path's points; a smooth path uses Catmull-Rom curves."""
+    pts = [(emu(x - s["x"]), emu(y - s["y"])) for x, y in s["points"]]
+    closed, n = s.get("closed", False), len(pts)
+    at = (lambda i: pts[i % n]) if closed else (lambda i: pts[min(max(i, 0), n - 1)])
+    steps = ""
+    for i in range(n if closed else n - 1):
+        a, b, c, d = at(i - 1), at(i), at(i + 1), at(i + 2)
+        if s.get("smooth"):
+            curve = [(b[0] + (c[0] - a[0]) // 6, b[1] + (c[1] - a[1]) // 6), (c[0] - (d[0] - b[0]) // 6, c[1] - (d[1] - b[1]) // 6), c]
+            steps += "<a:cubicBezTo>" + "".join(f'<a:pt x="{x}" y="{y}"/>' for x, y in curve) + "</a:cubicBezTo>"
+        else:
+            steps += f'<a:lnTo><a:pt x="{c[0]}" y="{c[1]}"/></a:lnTo>'
+    fill = "" if closed else ' fill="none"'
+    return (
+        f'<a:custGeom><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/><a:pathLst>'
+        f'<a:path w="{max(1, emu(s["w"]))}" h="{max(1, emu(s["h"]))}"{fill}><a:moveTo><a:pt x="{pts[0][0]}" y="{pts[0][1]}"/></a:moveTo>'
+        f'{steps}{"<a:close/>" if closed else ""}</a:path></a:pathLst></a:custGeom>'
+    )
+
+
+def paint_xml(s):
+    def solid(color):
+        return f'<a:solidFill><a:schemeClr val="{color}"/></a:solidFill>' if color != "none" else "<a:noFill/>"
+    return f'{solid(s.get("fill", "none"))}<a:ln w="{round(s.get("width", 1.5) * 12700)}" cap="rnd">{solid(s.get("line", "none"))}<a:round/></a:ln>'
+
+
 def shape_xml(s, sid):
     adj = "".join(f'<a:gd name="{k}" fmla="val {v}"/>' for k, v in s.get("adj", {}).items())
+    geometry = path_xml(s) if "points" in s else f'<a:prstGeom prst="{s["shape"]}"><a:avLst>{adj}</a:avLst></a:prstGeom>'
     return (
         f'<p:sp><p:nvSpPr><p:cNvPr id="{sid}" name="Decor {sid}"/><p:cNvSpPr/><p:nvPr userDrawn="1"/></p:nvSpPr>'
-        f'<p:spPr>{xfrm(s)}<a:prstGeom prst="{s["shape"]}"><a:avLst>{adj}</a:avLst></a:prstGeom>'
-        f'<a:solidFill><a:schemeClr val="{s["fill"]}"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr></p:sp>'
+        f'<p:spPr>{xfrm(s)}{geometry}{paint_xml(s)}</p:spPr></p:sp>'
     )
 
 
@@ -269,7 +337,13 @@ def add_sample(prs, index, layout):
         name = by_idx[shape.placeholder_format.idx]
         shape.name = name
         value = layout.get("sample", {}).get(name)
-        if isinstance(value, dict):
+        if isinstance(value, dict) and "table" in value:
+            rows = value["table"]
+            table = shape.insert_table(len(rows), len(rows[0])).table
+            for r, row in enumerate(rows):
+                for c, text in enumerate(row):
+                    table.cell(r, c).text = text
+        elif isinstance(value, dict):
             data = CategoryChartData()
             data.categories = value["categories"]
             for series, numbers in value["series"].items():
@@ -411,7 +485,7 @@ def check_layouts(spec):
                     problems.append(f"{label}: overlaps {other['name']}")
             behind = layout.get("background", "bg1")
             for s in decor:
-                if contains(s, h):
+                if contains(s, h) and s.get("fill", "none") != "none" and "points" not in s:
                     behind = s["fill"]
                 elif intersects(s, h):
                     problems.append(f"{label}: partly covers a decorative {s['shape']}")

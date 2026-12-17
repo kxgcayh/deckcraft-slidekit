@@ -51,6 +51,7 @@ def test_everything_lands_in_placeholders(monkeypatch, template, tmp_path):
     table = next(s for s in deck[2].shapes if s.has_table)
     assert table.table.cell(1, 1).text == "2"
     assert abs(table.left / 914400 - 1.1) < 0.02
+    assert abs(sum(c.width for c in table.table.columns) / 914400 - 11.5) < 0.02
     assert list(next(s for s in deck[3].shapes if s.has_chart).chart.plots[0].categories) == ["x", "y"]
     assert len(list((tmp_path / "preview").glob("0*.png"))) == 4
 

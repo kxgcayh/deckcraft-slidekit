@@ -122,9 +122,14 @@ def add_layout(dc, layout, decor):
     title = dc.run("edit.selectAll")["ids"][0]
     dc.run("design.background", color=layout.get("background", "bg1"))
     for s in decor:
-        dc.run("shape.insert", preset=s["shape"], rect=rect(s))
-        dc.run("shape.fill", color=s["fill"])
-        dc.run("shape.line", none=True)
+        if "points" in s:
+            dc.run("shape.freeform", points=[[round(x * PT, 2), round(y * PT, 2)] for x, y in s["points"]],
+                   closed=s.get("closed", False), smooth=s.get("smooth", False))
+        else:
+            dc.run("shape.insert", preset=s["shape"], rect=rect(s))
+        fill, line = s.get("fill", "none"), s.get("line", "none")
+        dc.run("shape.fill", **({"none": True} if fill == "none" else {"color": fill}))
+        dc.run("shape.line", **({"none": True} if line == "none" else {"color": line, "width": s.get("width", 1.5), "cap": "round", "join": "round"}))
         for i, value in enumerate(s.get("adj", {}).values()):
             dc.run("shape.adjust", index=i, value=value)
         dc.run("shape.rename", name="Decor")
@@ -199,6 +204,11 @@ def attach_graphics(prs):
                 continue
             target = shapes[int(graphic.name[len(GRAPHIC):])]
             graphic.name = target.name
+            if graphic.has_table:  # DeckCraft moves a table but keeps its own width
+                widths = [c.width for c in graphic.table.columns]
+                for column, width in zip(graphic.table.columns, widths):
+                    column.width = round(width * target.width / sum(widths))
+                graphic.width = target.width
             graphic._element.nvGraphicFramePr.nvPr.insert(0, target.element.ph)
             target.element.getparent().remove(target.element)
 

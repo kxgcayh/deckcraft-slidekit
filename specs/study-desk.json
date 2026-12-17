@@ -1,0 +1,382 @@
+{
+  "name": "Study Desk",
+  "fonts": { "heading": "Trebuchet MS", "body": "Trebuchet MS" },
+  "colors": { "dk1": "23232B", "lt1": "FFFFFF", "dk2": "3D3D48", "lt2": "F4F4F1", "accent1": "1F6F54", "accent2": "FF8A73", "accent3": "7FA9D8", "accent4": "FFD2C7", "accent5": "62626C", "accent6": "A9CDBB", "hlink": "1F6F54", "folHlink": "62626C" },
+  "decor": {
+    "edges": [
+      { "shape": "drawing", "name": "plus", "x": 0.35, "y": 0.4, "w": 0.17, "main": "accent3" },
+      { "shape": "drawing", "name": "ring", "x": 1.5, "y": 0.3, "w": 0.14, "main": "accent1" },
+      { "shape": "drawing", "name": "wave", "x": 8.6, "y": 0.3, "w": 0.5, "main": "accent2" },
+      { "shape": "drawing", "name": "plus", "x": 12.95, "y": 3.1, "w": 0.17, "main": "accent3" },
+      { "shape": "drawing", "name": "ring", "x": 0.4, "y": 5.6, "w": 0.14, "main": "accent1" },
+      { "shape": "drawing", "name": "wave", "x": 4.2, "y": 7.25, "w": 0.5, "main": "accent2" },
+      { "shape": "drawing", "name": "plus", "x": 9.0, "y": 7.0, "w": 0.17, "main": "accent3" }
+    ],
+    "cover-marks": [
+      { "shape": "drawing", "name": "plus", "x": 0.45, "y": 0.6, "w": 0.17, "main": "accent3" },
+      { "shape": "drawing", "name": "wave", "x": 2.6, "y": 0.5, "w": 0.5, "main": "accent2" },
+      { "shape": "drawing", "name": "ring", "x": 6.2, "y": 0.75, "w": 0.14, "main": "accent1" },
+      { "shape": "drawing", "name": "spark", "x": 8.9, "y": 1.0, "w": 0.24, "main": "accent2" },
+      { "shape": "drawing", "name": "plus", "x": 12.85, "y": 2.2, "w": 0.17, "main": "accent3" },
+      { "shape": "drawing", "name": "ring", "x": 9.2, "y": 3.7, "w": 0.14, "main": "accent1" },
+      { "shape": "drawing", "name": "wave", "x": 1.2, "y": 6.6, "w": 0.5, "main": "accent2" },
+      { "shape": "drawing", "name": "ring", "x": 4.6, "y": 6.9, "w": 0.14, "main": "accent1" },
+      { "shape": "drawing", "name": "plus", "x": 0.4, "y": 5.6, "w": 0.17, "main": "accent3" }
+    ],
+    "section-marks": [
+      { "shape": "drawing", "name": "plus", "x": 0.45, "y": 0.8, "w": 0.17, "main": "accent3" },
+      { "shape": "drawing", "name": "wave", "x": 3.4, "y": 0.7, "w": 0.5, "main": "accent2" },
+      { "shape": "drawing", "name": "ring", "x": 7.6, "y": 1.1, "w": 0.14, "main": "accent1" },
+      { "shape": "drawing", "name": "spark", "x": 12.4, "y": 1.6, "w": 0.24, "main": "accent2" },
+      { "shape": "drawing", "name": "plus", "x": 8.5, "y": 3.4, "w": 0.17, "main": "accent3" },
+      { "shape": "drawing", "name": "ring", "x": 12.7, "y": 4.1, "w": 0.14, "main": "accent1" },
+      { "shape": "drawing", "name": "wave", "x": 1.6, "y": 6.6, "w": 0.5, "main": "accent2" },
+      { "shape": "drawing", "name": "plus", "x": 6.0, "y": 6.8, "w": 0.17, "main": "accent3" }
+    ]
+  },
+  "layouts": [
+    {
+      "name": "Cover",
+      "background": "bg2",
+      "decor": [
+        "cover-marks"
+      ],
+      "placeholders": [
+        { "type": "ctrTitle", "name": "Title", "x": 0.9, "y": 1.2, "w": 7.6, "h": 2.6, "prompt": "Presentation title", "size": 48, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "subTitle", "name": "Subtitle", "x": 0.9, "y": 4.05, "w": 5.2, "h": 0.9, "prompt": "Who it is for, presenter and date", "size": 20, "color": "tx1" }
+      ],
+      "shapes": [
+        { "shape": "drawing", "name": "window", "x": 9.9, "y": 0.75, "w": 2.5 },
+        { "shape": "path", "points": [ [6.1, 6.45], [13.333, 6.45] ], "line": "tx1", "width": 1.5 },
+        { "shape": "drawing", "name": "plant", "x": 6.5, "y": 4.87, "w": 1.1 },
+        { "shape": "drawing", "name": "laptop", "x": 7.75, "y": 4.275, "w": 3.3 },
+        { "shape": "drawing", "name": "books", "x": 11.2, "y": 5.51, "w": 1.8 },
+        { "shape": "drawing", "name": "cat", "x": 11.2, "y": 4.62, "w": 1.75 }
+      ],
+      "sample": { "Title": "Bringing our lessons online", "Subtitle": "Staff workshop, spring term" }
+    },
+    {
+      "name": "Agenda",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 0.6, "w": 10.4, "h": 1.0, "prompt": "What we will cover", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "body", "name": "Number 1", "x": 0.9, "y": 2.15, "w": 3.4, "h": 0.75, "prompt": "00", "size": 34, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Topic 1", "x": 0.9, "y": 3.0, "w": 3.4, "h": 0.8, "prompt": "Topic", "size": 20 },
+        { "type": "body", "name": "Number 2", "x": 4.75, "y": 2.15, "w": 3.4, "h": 0.75, "prompt": "00", "size": 34, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Topic 2", "x": 4.75, "y": 3.0, "w": 3.4, "h": 0.8, "prompt": "Topic", "size": 20 },
+        { "type": "body", "name": "Number 3", "x": 8.6, "y": 2.15, "w": 3.4, "h": 0.75, "prompt": "00", "size": 34, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Topic 3", "x": 8.6, "y": 3.0, "w": 3.4, "h": 0.8, "prompt": "Topic", "size": 20 },
+        { "type": "body", "name": "Number 4", "x": 0.9, "y": 4.35, "w": 3.4, "h": 0.75, "prompt": "00", "size": 34, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Topic 4", "x": 0.9, "y": 5.2, "w": 3.4, "h": 0.8, "prompt": "Topic", "size": 20 },
+        { "type": "body", "name": "Number 5", "x": 4.75, "y": 4.35, "w": 3.4, "h": 0.75, "prompt": "00", "size": 34, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Topic 5", "x": 4.75, "y": 5.2, "w": 3.4, "h": 0.8, "prompt": "Topic", "size": 20 },
+        { "type": "body", "name": "Number 6", "x": 8.6, "y": 4.35, "w": 3.4, "h": 0.75, "prompt": "00", "size": 34, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Topic 6", "x": 8.6, "y": 5.2, "w": 3.4, "h": 0.8, "prompt": "Topic", "size": 20 }
+      ],
+      "shapes": [
+        { "shape": "drawing", "name": "bulb", "x": 11.75, "y": 0.4, "w": 0.9 }
+      ],
+      "sample": {
+        "Title": "What we will cover",
+        "Number 1": "01",
+        "Topic 1": "Why now",
+        "Number 2": "02",
+        "Topic 2": "What we have",
+        "Number 3": "03",
+        "Topic 3": "Tools to try",
+        "Number 4": "04",
+        "Topic 4": "Staying safe",
+        "Number 5": "05",
+        "Topic 5": "First lessons",
+        "Number 6": "06",
+        "Topic 6": "Next steps"
+      }
+    },
+    {
+      "name": "Section",
+      "background": "bg2",
+      "decor": [
+        "section-marks"
+      ],
+      "placeholders": [
+        { "type": "body", "name": "Section number", "x": 0.9, "y": 1.7, "w": 3, "h": 1.0, "prompt": "00", "size": 54, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "title", "name": "Title", "x": 0.9, "y": 2.8, "w": 7.2, "h": 1.6, "prompt": "Section title", "size": 44, "bold": true, "color": "tx1" },
+        { "type": "body", "name": "Section summary", "x": 0.9, "y": 4.75, "w": 6.6, "h": 1.1, "prompt": "One line about this part", "size": 20 }
+      ],
+      "shapes": [
+        { "shape": "path", "points": [ [8.1, 6.2], [13.333, 6.2] ], "line": "tx1", "width": 1.5 },
+        { "shape": "drawing", "name": "books", "x": 8.9, "y": 4.43, "w": 3.4 },
+        { "shape": "drawing", "name": "globe", "x": 9.35, "y": 1.49, "w": 2.4 }
+      ],
+      "sample": { "Section number": "03", "Title": "Three free tools to try this term", "Section summary": "They all work on the laptops we already own." }
+    },
+    {
+      "name": "Title and content",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 0.6, "w": 10.4, "h": 1.0, "prompt": "Click to add a title", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "obj", "name": "Content", "x": 0.9, "y": 2.0, "w": 8.4, "h": 4.5, "prompt": "Click to add text, a table, a chart or a picture", "size": 20, "bullet": "bullet", "gap": 12 }
+      ],
+      "shapes": [
+        { "shape": "path", "points": [ [9.6, 6.45], [13.333, 6.45] ], "line": "tx1", "width": 1.5 },
+        { "shape": "drawing", "name": "notebook", "x": 10.0, "y": 4.339, "w": 2.0 },
+        { "shape": "drawing", "name": "cup", "x": 12.2, "y": 5.06, "w": 0.9 }
+      ],
+      "sample": { "Title": "Start with one lesson, not the whole year", "Content": [ "Pick a lesson you already teach well", "Move only one activity online", "Ask the class what worked", "Keep the paper version as a backup" ] }
+    },
+    {
+      "name": "Two columns",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 0.6, "w": 10.4, "h": 1.0, "prompt": "Click to add a title", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "body", "name": "Left heading", "x": 1.25, "y": 2.3, "w": 4.9, "h": 0.55, "prompt": "Heading", "size": 20, "bold": true, "font": "heading", "color": "accent1", "anchor": "ctr" },
+        { "type": "obj", "name": "Left content", "x": 1.25, "y": 3.05, "w": 4.9, "h": 3.1, "prompt": "Click to add text or a picture", "size": 18, "bullet": "bullet", "gap": 10 },
+        { "type": "body", "name": "Right heading", "x": 7.3, "y": 2.3, "w": 4.9, "h": 0.55, "prompt": "Heading", "size": 20, "bold": true, "font": "heading", "color": "accent1", "anchor": "ctr" },
+        { "type": "obj", "name": "Right content", "x": 7.3, "y": 3.05, "w": 4.9, "h": 3.1, "prompt": "Click to add text or a picture", "size": 18, "bullet": "bullet", "gap": 10 }
+      ],
+      "shapes": [
+        { "shape": "rect", "x": 0.9, "y": 2.0, "w": 5.6, "h": 4.5, "fill": "bg1", "line": "tx1", "width": 1.5 },
+        { "shape": "rect", "x": 6.95, "y": 2.0, "w": 5.6, "h": 4.5, "fill": "bg1", "line": "tx1", "width": 1.5 },
+        { "shape": "drawing", "name": "tablet", "x": 11.6, "y": 0.35, "w": 0.9 }
+      ],
+      "sample": {
+        "Title": "Choose the right format for the task",
+        "Left heading": "Better on screen",
+        "Left content": [
+          "Quick quizzes with instant answers",
+          "Shared documents",
+          "Video and sound"
+        ],
+        "Right heading": "Better on paper",
+        "Right content": [
+          "Sketching and first drafts",
+          "Long reading",
+          "Hands-on experiments"
+        ]
+      }
+    },
+    {
+      "name": "Picture and text",
+      "background": "bg2",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "pic", "name": "Picture", "x": 1.05, "y": 1.05, "w": 5.5, "h": 5.4, "prompt": "Click the icon to add a picture", "size": 16 },
+        { "type": "title", "name": "Title", "x": 7.4, "y": 1.5, "w": 5.0, "h": 1.6, "prompt": "Click to add a title", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "body", "name": "Text", "x": 7.4, "y": 3.35, "w": 4.8, "h": 1.45, "prompt": "Describe what the picture shows", "size": 18, "gap": 10 }
+      ],
+      "shapes": [
+        { "shape": "rect", "x": 0.9, "y": 0.9, "w": 5.8, "h": 5.7, "fill": "bg1", "line": "tx1", "width": 1.5 },
+        { "shape": "path", "points": [ [7.4, 6.6], [13.333, 6.6] ], "line": "tx1", "width": 1.5 },
+        { "shape": "drawing", "name": "plant", "x": 11.3, "y": 4.875, "w": 1.2 },
+        { "shape": "drawing", "name": "mug", "x": 9.9, "y": 5.562, "w": 1.0 }
+      ],
+      "sample": { "Title": "One laptop can serve a whole group", "Text": [ "Give each student a role: reader, typist or checker.", "Swap roles every ten minutes." ] }
+    },
+    {
+      "name": "Four steps",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 0.6, "w": 10.4, "h": 1.0, "prompt": "Click to add a title", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "body", "name": "Step 1", "x": 0.9, "y": 3.4, "w": 2.5, "h": 0.55, "prompt": "Step", "size": 22, "bold": true, "font": "heading", "color": "tx1", "anchor": "ctr" },
+        { "type": "body", "name": "Step 1 text", "x": 0.9, "y": 4.1, "w": 2.45, "h": 2.3, "prompt": "What happens in this step", "size": 18 },
+        { "type": "body", "name": "Step 2", "x": 3.75, "y": 3.4, "w": 2.5, "h": 0.55, "prompt": "Step", "size": 22, "bold": true, "font": "heading", "color": "tx1", "anchor": "ctr" },
+        { "type": "body", "name": "Step 2 text", "x": 3.75, "y": 4.1, "w": 2.45, "h": 2.3, "prompt": "What happens in this step", "size": 18 },
+        { "type": "body", "name": "Step 3", "x": 6.6, "y": 3.4, "w": 2.5, "h": 0.55, "prompt": "Step", "size": 22, "bold": true, "font": "heading", "color": "tx1", "anchor": "ctr" },
+        { "type": "body", "name": "Step 3 text", "x": 6.6, "y": 4.1, "w": 2.45, "h": 2.3, "prompt": "What happens in this step", "size": 18 },
+        { "type": "body", "name": "Step 4", "x": 9.45, "y": 3.4, "w": 2.5, "h": 0.55, "prompt": "Step", "size": 22, "bold": true, "font": "heading", "color": "tx1", "anchor": "ctr" },
+        { "type": "body", "name": "Step 4 text", "x": 9.45, "y": 4.1, "w": 2.45, "h": 2.3, "prompt": "What happens in this step", "size": 18 }
+      ],
+      "shapes": [
+        { "shape": "path", "smooth": true, "line": "tx1", "width": 1.5, "points": [ [0.9, 2.75], [2.3, 2.45], [3.75, 2.75], [5.2, 3.05], [6.6, 2.75], [8.0, 2.45], [9.45, 2.75], [10.6, 2.95], [11.5, 2.6] ] },
+        { "shape": "drawing", "name": "plane", "x": 11.3, "y": 1.75, "w": 1.25 },
+        { "shape": "ellipse", "x": 0.9, "y": 2.55, "w": 0.42, "h": 0.42, "fill": "accent2", "line": "tx1", "width": 1.5 },
+        { "shape": "ellipse", "x": 3.75, "y": 2.55, "w": 0.42, "h": 0.42, "fill": "bg1", "line": "tx1", "width": 1.5 },
+        { "shape": "ellipse", "x": 6.6, "y": 2.55, "w": 0.42, "h": 0.42, "fill": "accent2", "line": "tx1", "width": 1.5 },
+        { "shape": "ellipse", "x": 9.45, "y": 2.55, "w": 0.42, "h": 0.42, "fill": "bg1", "line": "tx1", "width": 1.5 }
+      ],
+      "sample": {
+        "Title": "Four steps to your first online lesson",
+        "Step 1": "Choose",
+        "Step 1 text": "Pick one activity that is slow on paper.",
+        "Step 2": "Build",
+        "Step 2 text": "Make a short version and try it yourself.",
+        "Step 3": "Teach",
+        "Step 3 text": "Run it with a paper backup ready.",
+        "Step 4": "Review",
+        "Step 4 text": "Ask students what to change."
+      }
+    },
+    {
+      "name": "Three numbers",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 0.6, "w": 10.4, "h": 1.0, "prompt": "Click to add a title", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "body", "name": "Number 1", "x": 0.9, "y": 2.0, "w": 3.6, "h": 1.5, "prompt": "00", "size": 66, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Label 1", "x": 0.9, "y": 3.7, "w": 3.3, "h": 1.2, "prompt": "What the number measures", "size": 20 },
+        { "type": "body", "name": "Number 2", "x": 4.9, "y": 2.0, "w": 3.6, "h": 1.5, "prompt": "00", "size": 66, "bold": true, "font": "heading", "color": "tx1", "anchor": "b" },
+        { "type": "body", "name": "Label 2", "x": 4.9, "y": 3.7, "w": 3.3, "h": 1.2, "prompt": "What the number measures", "size": 20 },
+        { "type": "body", "name": "Number 3", "x": 8.9, "y": 2.0, "w": 3.6, "h": 1.5, "prompt": "00", "size": 66, "bold": true, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Label 3", "x": 8.9, "y": 3.7, "w": 3.3, "h": 1.2, "prompt": "What the number measures", "size": 20 }
+      ],
+      "shapes": [
+        { "shape": "path", "points": [ [8.6, 6.45], [13.333, 6.45] ], "line": "tx1", "width": 1.5 },
+        { "shape": "drawing", "name": "cat", "x": 9.3, "y": 5.32, "w": 2.0 },
+        { "shape": "drawing", "name": "books", "x": 11.5, "y": 5.825, "w": 1.2 }
+      ],
+      "sample": { "Title": "What our trial class told us", "Number 1": "24", "Label 1": "students took part (example data)", "Number 2": "3", "Label 2": "tools tested in two weeks", "Number 3": "83%", "Label 3": "of them wanted to do it again" }
+    },
+    {
+      "name": "Chart and takeaway",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 0.6, "w": 10.4, "h": 1.0, "prompt": "Click to add a title", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "chart", "name": "Chart", "x": 0.9, "y": 2.0, "w": 7.5, "h": 4.5, "prompt": "Click the icon to add a chart", "size": 16 },
+        { "type": "body", "name": "Takeaway", "x": 9.2, "y": 3.85, "w": 3.0, "h": 2.4, "prompt": "What should people notice?", "size": 20, "bold": true, "font": "heading", "color": "tx1" }
+      ],
+      "shapes": [
+        { "shape": "rect", "x": 8.85, "y": 2.0, "w": 3.7, "h": 4.5, "fill": "bg1", "line": "tx1", "width": 1.5 },
+        { "shape": "drawing", "name": "bulb", "x": 9.2, "y": 2.25, "w": 1.0 }
+      ],
+      "sample": {
+        "Title": "Practice time rose each week",
+        "Chart": {
+          "categories": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ],
+          "series": { "Minutes per student (example data)": [ 12, 18, 25, 31 ] }
+        },
+        "Takeaway": "Short daily tasks beat one long session."
+      }
+    },
+    {
+      "name": "Table",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 0.6, "w": 10.4, "h": 1.0, "prompt": "Click to add a title", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "tbl", "name": "Table", "x": 0.9, "y": 2.0, "w": 11.6, "h": 4.4, "prompt": "Click the icon to add a table", "size": 16 }
+      ],
+      "shapes": [
+        { "shape": "drawing", "name": "cup", "x": 11.75, "y": 0.4, "w": 0.75 }
+      ],
+      "sample": {
+        "Title": "Three kinds of tool compared",
+        "Table": {
+          "table": [
+            [
+              "Tool type",
+              "Good for",
+              "Watch out for"
+            ],
+            [
+              "Quiz app",
+              "Fast checks at the end of a lesson",
+              "Guessing instead of thinking"
+            ],
+            [
+              "Shared document",
+              "Group writing",
+              "One person doing all the work"
+            ],
+            [
+              "Screen recorder",
+              "Feedback on spoken work",
+              "Large files on slow internet"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "Quote",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Quote", "x": 5.5, "y": 1.5, "w": 6.9, "h": 3.2, "prompt": "Add a quote or a question to discuss", "size": 34, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "body", "name": "Source", "x": 5.5, "y": 4.95, "w": 6.9, "h": 0.6, "prompt": "Name or source", "size": 18, "color": "accent1" }
+      ],
+      "shapes": [
+        { "shape": "drawing", "name": "window", "x": 0.9, "y": 1.2, "w": 3.7 },
+        { "shape": "drawing", "name": "cat", "x": 1.6, "y": 3.49, "w": 2.5 }
+      ],
+      "sample": { "Quote": "What would you stop doing if a screen could do it for you?", "Source": "Discuss in pairs for three minutes" }
+    },
+    {
+      "name": "Two people",
+      "background": "bg2",
+      "footer": "accent5",
+      "decor": [
+        "edges"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 0.6, "w": 9.6, "h": 1.0, "prompt": "Who can help", "size": 30, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "pic", "name": "Photo 1", "x": 1.02, "y": 2.32, "w": 2.46, "h": 2.46, "prompt": "Photo", "size": 14 },
+        { "type": "body", "name": "Name 1", "x": 3.9, "y": 2.4, "w": 2.6, "h": 0.9, "prompt": "Name", "size": 20, "bold": true, "font": "heading", "color": "tx1", "anchor": "b" },
+        { "type": "body", "name": "Role 1", "x": 3.9, "y": 3.45, "w": 2.6, "h": 1.6, "prompt": "Role or contact details", "size": 16 },
+        { "type": "pic", "name": "Photo 2", "x": 6.92, "y": 2.32, "w": 2.46, "h": 2.46, "prompt": "Photo", "size": 14 },
+        { "type": "body", "name": "Name 2", "x": 9.8, "y": 2.4, "w": 2.6, "h": 0.9, "prompt": "Name", "size": 20, "bold": true, "font": "heading", "color": "tx1", "anchor": "b" },
+        { "type": "body", "name": "Role 2", "x": 9.8, "y": 3.45, "w": 2.6, "h": 1.6, "prompt": "Role or contact details", "size": 16 }
+      ],
+      "shapes": [
+        { "shape": "drawing", "name": "laptop", "x": 10.9, "y": 0.45, "w": 1.6 },
+        { "shape": "rect", "x": 0.9, "y": 2.2, "w": 2.7, "h": 2.7, "fill": "bg1", "line": "tx1", "width": 1.5 },
+        { "shape": "rect", "x": 6.800000000000001, "y": 2.2, "w": 2.7, "h": 2.7, "fill": "bg1", "line": "tx1", "width": 1.5 }
+      ],
+      "sample": { "Title": "Who can help you", "Name 1": "First contact", "Role 1": "Logins, laptops and anything that will not start", "Name 2": "Second contact", "Role 2": "Lesson ideas and trying a tool together" }
+    },
+    {
+      "name": "Closing",
+      "background": "bg2",
+      "decor": [
+        "cover-marks"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 0.9, "y": 1.2, "w": 7.6, "h": 1.7, "prompt": "Closing message", "size": 44, "bold": true, "anchor": "b", "color": "tx1" },
+        { "type": "body", "name": "Next steps", "x": 0.9, "y": 3.3, "w": 5.6, "h": 2.7, "prompt": "Actions, reminders or contact details", "size": 20, "bullet": "bullet", "gap": 12 }
+      ],
+      "shapes": [
+        { "shape": "path", "points": [ [6.9, 6.45], [13.333, 6.45] ], "line": "tx1", "width": 1.5 },
+        { "shape": "drawing", "name": "globe", "x": 7.4, "y": 4.051, "w": 1.87 },
+        { "shape": "drawing", "name": "laptop", "x": 9.3, "y": 4.47, "w": 3.0 },
+        { "shape": "drawing", "name": "mug", "x": 12.3, "y": 5.515, "w": 0.9 },
+        { "shape": "drawing", "name": "plane", "x": 10.2, "y": 1.5, "w": 2.3 }
+      ],
+      "sample": { "Title": "Try one thing this week", "Next steps": [ "Choose your lesson by Wednesday", "Book a laptop trolley", "Share what happened at the next meeting" ] }
+    }
+  ]
+}

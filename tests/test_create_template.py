@@ -20,12 +20,18 @@ def spec():
     return copy.deepcopy(SPEC)
 
 
+@pytest.fixture(params=sorted((ROOT / "specs").glob("*.json")), ids=lambda p: p.stem)
+def any_spec(request):
+    return json.loads(request.param.read_text())
+
+
 def holder(spec, layout, name):
     found = next(l for l in spec["layouts"] if l["name"] == layout)
     return next(h for h in found["placeholders"] if h["name"] == name)
 
 
-def test_classroom_is_clean(spec, tmp_path):
+def test_every_spec_is_clean(any_spec, tmp_path):
+    spec = any_spec
     deck = tmp_path / "a.pptx"
     create_template.build(spec, deck)
     assert create_template.check_layouts(spec) == []
@@ -47,6 +53,19 @@ def test_checks_catch_design_faults(spec, change, expected):
 def test_missing_title_is_reported(spec):
     spec["layouts"][3]["placeholders"].pop(0)
     assert any("no title placeholder" in p for p in create_template.check_layouts(spec))
+
+
+def test_unknown_drawing_is_rejected(spec):
+    spec["layouts"][3]["shapes"] = [{"shape": "drawing", "name": "dragon", "x": 1, "y": 1, "w": 1}]
+    with pytest.raises(create_template.SpecError, match="dragon"):
+        create_template.check_spec(spec)
+
+
+def test_drawings_stay_inside_their_box():
+    for name, drawing in create_template.DRAWINGS.items():
+        for part in drawing["parts"]:
+            box = create_template.with_bounds(part)
+            assert create_template.contains({"x": 0, "y": 0, "w": drawing["size"][0], "h": drawing["size"][1]}, box, 0.02), name
 
 
 def test_lost_layout_is_reported(spec, tmp_path):
@@ -80,7 +99,8 @@ def test_special_characters_survive(spec, tmp_path):
 
 
 @pytest.mark.skipif(not create_template.deckcraft.find_cli(), reason="deckcraft-cli is not installed")
-def test_deckcraft_matches_python_builder(spec, tmp_path):
+def test_deckcraft_matches_python_builder(any_spec, tmp_path):
+    spec = any_spec
     ours, theirs, blank = tmp_path / "ours.pptx", tmp_path / "theirs.pptx", tmp_path / "blank.pptx"
     create_template.build(spec, ours)
     create_template.deckcraft.build(
