@@ -20,7 +20,7 @@ Fill a template's own layouts through DeckCraft, so every title, text, picture, 
 
 ## Workflow
 
-1. **Gather the input:** the topic, the template and, optionally, the slide count (default 8-10). The template is any `.pptx` or `.potx`: a path, one made by `template-create` in `slide-workspace/designs/`, or `original.pptx` in an analyzed template's folder. It does not need `slide-analyze`.
+1. **Gather the input:** the topic, the template and, optionally, the slide count (default 8-10). The template is any `.pptx` or `.potx`: a path, a ready-made one in `templates/`, one made by `template-create` in `slide-workspace/designs/`, or `original.pptx` in an analyzed template's folder. It does not need `slide-analyze`.
 2. **List its layouts:** `uv run shared/scripts/generate_deck.py describe "{template}"`
    - Exit code 3 (DeckCraft missing or failed), or no layouts with usable placeholders: tell the user, then follow `shared/docs/freeform-generation.md` instead.
 3. **Create the folder** `slide-workspace/presentations/{topic-slug}-{YYYYMMDD-HHmmss}/`.

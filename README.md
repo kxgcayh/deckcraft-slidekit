@@ -4,6 +4,14 @@
 
 This is an independent project. It uses DeckCraft but is not affiliated with or endorsed by its developers.
 
+## Ready-Made Templates
+
+| [Classroom](templates/classroom.potx) | [Study Desk](templates/study-desk.potx) |
+| --- | --- |
+| ![Classroom layouts](templates/classroom.jpg) | ![Study Desk layouts](templates/study-desk.jpg) |
+
+Open a `.potx` in PowerPoint or DeckCraft, or use it with `/slide-generate`. Their design specs are in `specs/`.
+
 ## Create a Template
 
 No `.pptx` to start from? Describe what you need:
@@ -27,7 +35,7 @@ uv run shared/scripts/create_template.py specs/classroom.json
 
 ```
 /slide-generate
-Using slide-workspace/designs/classroom/classroom.potx, make 8 slides on the water cycle for Year 5.
+Using templates/study-desk.potx, make 8 slides on the water cycle for Year 5.
 ```
 
 DeckCraft fills the template's own layouts, so text, pictures, charts and tables stay in editable placeholders and follow the template. It works with any `.pptx` or `.potx` that has usable layouts, and `/slide-analyze` is not needed. The content is kept in `deck.json`, which `/slide-edit` changes before rebuilding.

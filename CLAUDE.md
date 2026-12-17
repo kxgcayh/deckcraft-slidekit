@@ -49,6 +49,10 @@ PPTX Template → [/slide-analyze] → context.json + guideline.md + sample_code
 - [shared/scripts/run_pptxgenjs.js](shared/scripts/run_pptxgenjs.js) — Executes AI-generated PPTXGenJS code. Auto-fixes known PPTX spec bugs (phantom Content_Types, empty line elements, table styling). Injects the `images` variable mapping filenames to absolute paths.
 - [shared/scripts/convert_to_markdown.py](shared/scripts/convert_to_markdown.py) — Converts documents (PDF, Word, Excel, PPTX, HTML, CSV, images…) to Markdown using `markitdown`. Output is saved to `slide-workspace/sources/{name}/content.md`.
 
+### Ready-made templates
+
+`templates/` holds the finished `.potx` and overview image for each spec in `specs/`. They are tracked in Git, unlike `slide-workspace/`. After changing a spec or a builder, rebuild and copy `{name}.potx` and a reduced `preview/all-layouts.png` there.
+
 ### Workspace Layout (gitignored)
 
 ```
