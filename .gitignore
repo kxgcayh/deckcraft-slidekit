@@ -11,7 +11,7 @@ Thumbs.db
 # Editor
 .vscode/settings.json
 
-# slidekit
+# deckcraft-slidekit
 .tools/
 __pycache__/
 .pytest_cache/

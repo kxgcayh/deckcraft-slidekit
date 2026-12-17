@@ -1,6 +1,8 @@
-# slidekit
+# deckcraft-slidekit
 
 > A modified copy of [anyideaz/pptx-skills](https://github.com/anyideaz/pptx-skills) that can also **create original templates**. The upstream repository has no license file. GitHub's terms allow public repositories to be forked on GitHub; other uses of the upstream code, such as publishing it elsewhere or relicensing it, need its author's permission.
+
+This is an independent project. It uses DeckCraft but is not affiliated with or endorsed by its developers.
 
 ## Create a Template
 
@@ -303,7 +305,7 @@ The primary output is `output.pptx`.
 
 | Issue | Resolution |
 |---|---|
-| Slash commands are not recognized | Ensure Claude Code or VS Code is opened from the `slidekit` project root. |
+| Slash commands are not recognized | Ensure Claude Code or VS Code is opened from the `deckcraft-slidekit` project root. |
 | `python-pptx not found` | Start the script with `uv run`, not `python`. |
 | `pptxgenjs not found` | Run `npm install` inside `shared/scripts/`. |
 | Output `.pptx` fails to open | Re-run `/slide-generate`; the runtime auto-corrects common PPTX XML issues. |

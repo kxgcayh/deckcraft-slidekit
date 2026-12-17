@@ -10,7 +10,7 @@ from pptx import Presentation
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "shared/scripts"))
-import create_template as slidekit  # noqa: E402
+import create_template  # noqa: E402
 
 SPEC = json.loads((ROOT / "specs/classroom.json").read_text())
 
@@ -27,9 +27,9 @@ def holder(spec, layout, name):
 
 def test_classroom_is_clean(spec, tmp_path):
     deck = tmp_path / "a.pptx"
-    slidekit.build(spec, deck)
-    assert slidekit.check_layouts(spec) == []
-    assert slidekit.check_file(spec, deck) == []
+    create_template.build(spec, deck)
+    assert create_template.check_layouts(spec) == []
+    assert create_template.check_file(spec, deck) == []
     assert len(Presentation(deck).slides) == len(spec["layouts"])
 
 
@@ -41,31 +41,31 @@ def test_classroom_is_clean(spec, tmp_path):
 ])
 def test_checks_catch_design_faults(spec, change, expected):
     holder(spec, "Title and content", "Content").update(change)
-    assert any(expected in p for p in slidekit.check_layouts(spec))
+    assert any(expected in p for p in create_template.check_layouts(spec))
 
 
 def test_missing_title_is_reported(spec):
     spec["layouts"][3]["placeholders"].pop(0)
-    assert any("no title placeholder" in p for p in slidekit.check_layouts(spec))
+    assert any("no title placeholder" in p for p in create_template.check_layouts(spec))
 
 
 def test_lost_layout_is_reported(spec, tmp_path):
     deck = tmp_path / "a.pptx"
-    slidekit.build({**spec, "layouts": spec["layouts"][:-1]}, deck)
-    assert any("missing from the file" in p for p in slidekit.check_file(spec, deck))
+    create_template.build({**spec, "layouts": spec["layouts"][:-1]}, deck)
+    assert any("missing from the file" in p for p in create_template.check_file(spec, deck))
 
 
 @pytest.mark.parametrize("value", ["#FF0000", "red", ""])
 def test_bad_color_is_rejected(spec, value):
     spec["colors"]["accent1"] = value
-    with pytest.raises(slidekit.SpecError):
-        slidekit.check_spec(spec)
+    with pytest.raises(create_template.SpecError):
+        create_template.check_spec(spec)
 
 
 def test_potx_has_template_type_and_no_slides(spec, tmp_path):
     deck, template = tmp_path / "a.pptx", tmp_path / "a.potx"
-    slidekit.build(spec, deck, samples=[])
-    slidekit.to_potx(deck, template)
+    create_template.build(spec, deck, samples=[])
+    create_template.to_potx(deck, template)
     with zipfile.ZipFile(template) as z:
         assert b"presentationml.template.main+xml" in z.read("[Content_Types].xml")
         assert not [n for n in z.namelist() if n.startswith("ppt/slides/")]
@@ -75,18 +75,18 @@ def test_special_characters_survive(spec, tmp_path):
     spec["name"] = 'Art & "Craft"'
     spec["layouts"][0]["name"] = 'Cover & <intro>'
     deck = tmp_path / "a.pptx"
-    slidekit.build(spec, deck)
-    assert slidekit.check_file(spec, deck) == []
+    create_template.build(spec, deck)
+    assert create_template.check_file(spec, deck) == []
 
 
-@pytest.mark.skipif(not slidekit.deckcraft.find_cli(), reason="deckcraft-cli is not installed")
+@pytest.mark.skipif(not create_template.deckcraft.find_cli(), reason="deckcraft-cli is not installed")
 def test_deckcraft_matches_python_builder(spec, tmp_path):
     ours, theirs, blank = tmp_path / "ours.pptx", tmp_path / "theirs.pptx", tmp_path / "blank.pptx"
-    slidekit.build(spec, ours)
-    slidekit.deckcraft.build(
-        slidekit.deckcraft.find_cli(), spec, theirs, blank, slidekit.MASTER, slidekit.footers, slidekit.decor_of, slidekit.levels_xml
+    create_template.build(spec, ours)
+    create_template.deckcraft.build(
+        create_template.deckcraft.find_cli(), spec, theirs, blank, create_template.MASTER, create_template.footers, create_template.decor_of, create_template.levels_xml
     )
-    assert slidekit.check_file(spec, theirs) == []
+    assert create_template.check_file(spec, theirs) == []
 
     def layouts(path):
         return {
@@ -100,8 +100,8 @@ def test_deckcraft_matches_python_builder(spec, tmp_path):
 
 
 def test_deckcraft_errors_are_raised(tmp_path):
-    cli = slidekit.deckcraft.find_cli()
+    cli = create_template.deckcraft.find_cli()
     if not cli:
         pytest.skip("deckcraft-cli is not installed")
-    with slidekit.deckcraft.Session(cli, tmp_path) as dc, pytest.raises(slidekit.deckcraft.DeckCraftError):
+    with create_template.deckcraft.Session(cli, tmp_path) as dc, pytest.raises(create_template.deckcraft.DeckCraftError):
         dc.run("no.suchCommand")

@@ -40,7 +40,7 @@ class Session:
             [cli, "mcp", "--automation-read-root", str(folder), "--automation-write-root", str(folder)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
         )
-        self._request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "slidekit", "version": "1"}})
+        self._request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "deckcraft-slidekit", "version": "1"}})
         self._send({"method": "notifications/initialized"})
 
     def __enter__(self):
