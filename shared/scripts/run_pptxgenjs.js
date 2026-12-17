@@ -43,6 +43,7 @@ const JSZip = require("jszip");
  *     built-in "No Style, No Grid" table style GUID.
  * 3. Broken .rels references — remove Relationship entries pointing to
  *    non-existent targets.
+ * 4. Folder entries — remove them; some cloud services cannot open files that have them.
  */
 async function _fixPptxBugs(pptxBuffer, runId) {
   try {
@@ -130,6 +131,12 @@ async function _fixPptxBugs(pptxBuffer, runId) {
         zip.file(filePath, xml);
       }
     }
+
+    // --- Fix 4: Folder entries ---
+    // Last, because zip.file() adds them back. zip.remove() would also delete the folder's contents.
+    const folders = Object.keys(zip.files).filter((name) => zip.files[name].dir);
+    folders.forEach((name) => delete zip.files[name]);
+    if (folders.length) totalFixes++;
 
     if (totalFixes === 0) return pptxBuffer;
 
