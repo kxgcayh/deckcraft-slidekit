@@ -19,7 +19,7 @@
  *   4 — No .pptx file produced
  */
 
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID } = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { execSync } = require("child_process");
@@ -411,7 +411,7 @@ async function main() {
     }
   }
 
-  const runId = uuidv4();
+  const runId = randomUUID();
   const workDir = path.join(os.tmpdir(), "pptxgen", runId);
   fs.mkdirSync(workDir, { recursive: true });
 

@@ -25,7 +25,7 @@ fi
 echo "✓ Node.js: $(node --version)"
 
 # Install npm packages
-echo "Installing npm packages (pptxgenjs, uuid)..."
+echo "Installing npm packages (pptxgenjs)..."
 cd "$SCRIPT_DIR"
 npm install --quiet
 if ! node -e "require('pptxgenjs')" 2>/dev/null; then

@@ -14,7 +14,7 @@ bash shared/scripts/setup_deps.sh
 .\shared\scripts\setup_deps.ps1
 ```
 
-This installs `pptxgenjs` and `uuid` into `shared/scripts/node_modules/`. Python scripts declare their own packages; always start them with `uv run`.
+This installs `pptxgenjs` into `shared/scripts/node_modules/`. Python scripts declare their own packages; always start them with `uv run`.
 
 **Verify:**
 ```bash

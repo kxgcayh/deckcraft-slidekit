@@ -24,7 +24,7 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
 Write-Host "✓ Node.js: $(node --version)"
 
 # Install npm packages
-Write-Host "Installing npm packages (pptxgenjs, uuid)..."
+Write-Host "Installing npm packages (pptxgenjs)..."
 Push-Location $ScriptDir
 npm install --quiet
 try {

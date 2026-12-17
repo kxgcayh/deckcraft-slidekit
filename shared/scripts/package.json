@@ -4,8 +4,7 @@
   "description": "PPTXGenJS runner for slide-deck AI skills",
   "private": true,
   "dependencies": {
-    "pptxgenjs": "^4.0.1",
-    "uuid": "^10.0.0"
+    "pptxgenjs": "^4.0.1"
   },
   "main": "run_pptxgenjs.js",
   "scripts": {
@@ -13,5 +12,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "overrides": {
+    "image-size": "~2.0.4"
+  }
 }
