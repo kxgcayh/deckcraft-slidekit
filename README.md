@@ -1,4 +1,4 @@
-# deckcraft-slidekit
+# DeckCraft Slide Kit
 
 > A modified copy of [anyideaz/pptx-skills](https://github.com/anyideaz/pptx-skills) that can also **create original templates**. The upstream repository has no license file. GitHub's terms allow public repositories to be forked on GitHub; other uses of the upstream code, such as publishing it elsewhere or relicensing it, need its author's permission.
 
