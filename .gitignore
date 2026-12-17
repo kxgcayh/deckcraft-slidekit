@@ -10,3 +10,9 @@ Thumbs.db
 
 # Editor
 .vscode/settings.json
+
+# slidekit
+.tools/
+__pycache__/
+.pytest_cache/
+.venv/

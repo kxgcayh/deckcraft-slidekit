@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["python-pptx>=1.0.0", "Pillow>=10.0.0"]
+# ///
 """
 extract_template.py — Standalone CLI for PPTX template context extraction.
 
@@ -1655,6 +1659,9 @@ def extract_template_context(pptx_path: str, output_dir: str) -> None:
 
     # ── Fonts summary ──
     fonts_summary = _build_fonts_summary(slides_data, layouts_data)
+    # Text that inherits its font names none, so count the theme fonts as used too.
+    theme_fonts = {f for f in theme.get("font_scheme", {}).values() if f}
+    fonts_summary["families_used"] = sorted(theme_fonts | set(fonts_summary["families_used"]))
 
     # ── Images manifest ──
     images_manifest = []

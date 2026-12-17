@@ -49,9 +49,9 @@ slide-workspace/sources/{source-name}/
 
 ### Step 4 — Check Dependencies
 
-Check that markitdown is available:
+Check that `uv` is available (it installs the Python packages each script declares):
 ```bash
-python -c "import markitdown" 2>/dev/null || python3 -c "import markitdown" 2>/dev/null
+uv --version
 ```
 
 If the check fails, run the appropriate setup script:
@@ -62,14 +62,14 @@ If the check fails, run the appropriate setup script:
 
 Run the conversion script:
 ```bash
-python shared/scripts/convert_to_markdown.py \
+uv run shared/scripts/convert_to_markdown.py \
   "{input_file_path}" \
   "slide-workspace/sources/{source-name}/content.md"
 ```
 
 On Windows (single line):
 ```bash
-python shared/scripts/convert_to_markdown.py "{input_file_path}" "slide-workspace/sources/{source-name}/content.md"
+uv run shared/scripts/convert_to_markdown.py "{input_file_path}" "slide-workspace/sources/{source-name}/content.md"
 ```
 
 If the exit code is non-zero, report the error and stop:

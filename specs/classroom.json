@@ -1,0 +1,317 @@
+{
+  "name": "Classroom",
+  "fonts": { "heading": "Georgia", "body": "Arial" },
+  "colors": {
+    "dk1": "1B2623",
+    "lt1": "FFFFFF",
+    "dk2": "1F3D36",
+    "lt2": "E9F0EC",
+    "accent1": "2F7D68",
+    "accent2": "F2B705",
+    "accent3": "E0705F",
+    "accent4": "6FA8B5",
+    "accent5": "5B6B66",
+    "accent6": "E8C79A",
+    "hlink": "1F6F8B",
+    "folHlink": "6B4E71"
+  },
+  "decor": {
+    "holes": [
+      { "shape": "ellipse", "x": 0.4, "y": 1.0, "w": 0.26, "h": 0.26, "fill": "bg2" },
+      { "shape": "ellipse", "x": 0.4, "y": 3.62, "w": 0.26, "h": 0.26, "fill": "bg2" },
+      { "shape": "ellipse", "x": 0.4, "y": 6.24, "w": 0.26, "h": 0.26, "fill": "bg2" }
+    ],
+    "holes-dark": [
+      { "shape": "ellipse", "x": 0.4, "y": 1.0, "w": 0.26, "h": 0.26, "fill": "accent1" },
+      { "shape": "ellipse", "x": 0.4, "y": 3.62, "w": 0.26, "h": 0.26, "fill": "accent1" },
+      { "shape": "ellipse", "x": 0.4, "y": 6.24, "w": 0.26, "h": 0.26, "fill": "accent1" }
+    ],
+    "holes-tint": [
+      { "shape": "ellipse", "x": 0.4, "y": 1.0, "w": 0.26, "h": 0.26, "fill": "bg1" },
+      { "shape": "ellipse", "x": 0.4, "y": 3.62, "w": 0.26, "h": 0.26, "fill": "bg1" },
+      { "shape": "ellipse", "x": 0.4, "y": 6.24, "w": 0.26, "h": 0.26, "fill": "bg1" }
+    ],
+    "holes-section": [
+      { "shape": "ellipse", "x": 0.4, "y": 1.0, "w": 0.26, "h": 0.26, "fill": "bg1" },
+      { "shape": "ellipse", "x": 0.4, "y": 3.62, "w": 0.26, "h": 0.26, "fill": "bg1" },
+      { "shape": "ellipse", "x": 0.4, "y": 6.24, "w": 0.26, "h": 0.26, "fill": "bg1" }
+    ],
+    "pencils": [
+      { "shape": "pencil", "x": 9.1, "y": 4.6, "w": 0.72, "fill": "accent3" },
+      { "shape": "pencil", "x": 10.1, "y": 3.3, "w": 0.72, "fill": "accent4" },
+      { "shape": "pencil", "x": 11.1, "y": 2.0, "w": 0.72, "fill": "accent2" },
+      { "shape": "pencil", "x": 12.1, "y": 3.9, "w": 0.72, "fill": "accent1" }
+    ]
+  },
+  "layouts": [
+    {
+      "name": "Cover",
+      "type": "title",
+      "background": "tx2",
+      "decor": [
+        "holes-dark",
+        "pencils"
+      ],
+      "placeholders": [
+        { "type": "ctrTitle", "name": "Title", "x": 1.1, "y": 1.7, "w": 7.2, "h": 2.5, "prompt": "Lesson or course title", "size": 48, "anchor": "b", "color": "bg1" },
+        { "type": "subTitle", "name": "Subtitle", "x": 1.1, "y": 4.5, "w": 7.2, "h": 0.9, "prompt": "Teacher, class and date", "size": 20, "color": "bg2" }
+      ],
+      "sample": { "Title": "How plants make their own food", "Subtitle": "Science, Year 6" }
+    },
+    {
+      "name": "Agenda",
+      "decor": [
+        "holes"
+      ],
+      "footer": "accent5",
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 0.5, "w": 11.5, "h": 1.1, "prompt": "Today's plan", "size": 34, "anchor": "b", "color": "tx2" },
+        { "type": "body", "name": "Agenda items", "x": 1.1, "y": 2.0, "w": 7.4, "h": 4.5, "prompt": "List the parts of the lesson", "size": 24, "bullet": "number", "gap": 16 },
+        { "type": "body", "name": "Lesson goal", "x": 9.35, "y": 2.45, "w": 2.8, "h": 3.6, "prompt": "What students will be able to do", "size": 20, "color": "tx2", "anchor": "ctr", "font": "heading" }
+      ],
+      "shapes": [
+        {
+          "shape": "roundRect",
+          "x": 8.9,
+          "y": 2.0,
+          "w": 3.7,
+          "h": 4.5,
+          "fill": "bg2",
+          "adj": { "adj": 4000 }
+        }
+      ],
+      "sample": { "Title": "Today's plan", "Agenda items": [ "Warm-up question", "What a leaf needs", "Leaf experiment in pairs", "Share what you found" ], "Lesson goal": "By the end, you can explain where a plant gets its energy." }
+    },
+    {
+      "name": "Section",
+      "type": "secHead",
+      "background": "accent2",
+      "decor": [
+        "holes-section"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 2.2, "w": 8.6, "h": 2.1, "prompt": "Section title", "size": 48, "anchor": "b", "color": "tx2" },
+        { "type": "body", "name": "Section summary", "x": 1.1, "y": 4.6, "w": 8.6, "h": 1.1, "prompt": "One line about this part", "size": 20, "color": "tx1" }
+      ],
+      "shapes": [
+        { "shape": "pencil", "x": 11.2, "y": 2.4, "w": 0.72, "fill": "tx2" }
+      ],
+      "sample": { "Title": "What a leaf needs", "Section summary": "Light, water and air, and what happens to each one." }
+    },
+    {
+      "name": "Title and content",
+      "type": "obj",
+      "decor": [
+        "holes"
+      ],
+      "footer": "accent5",
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 0.5, "w": 11.5, "h": 1.1, "prompt": "Click to add a title", "size": 34, "anchor": "b", "color": "tx2" },
+        { "type": "obj", "name": "Content", "x": 1.1, "y": 2.0, "w": 11.5, "h": 4.5, "prompt": "Click to add text, a table, a chart or a picture", "size": 20, "bullet": "bullet", "gap": 12 }
+      ],
+      "sample": {
+        "Title": "A leaf works like a small kitchen",
+        "Content": [
+          "Sunlight is the energy that runs the kitchen",
+          "Water travels up from the roots through the stem",
+          "Air enters through tiny holes under the leaf",
+          "Sugar feeds the plant, and oxygen goes back into the air"
+        ]
+      }
+    },
+    {
+      "name": "Two columns",
+      "type": "twoTxTwoObj",
+      "decor": [
+        "holes"
+      ],
+      "footer": "accent5",
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 0.5, "w": 11.5, "h": 1.1, "prompt": "Click to add a title", "size": 34, "anchor": "b", "color": "tx2" },
+        { "type": "body", "name": "Left heading", "x": 1.1, "y": 2.0, "w": 5.5, "h": 0.5, "prompt": "Heading", "size": 20, "bold": true, "color": "accent1", "anchor": "b" },
+        { "type": "obj", "name": "Left content", "x": 1.1, "y": 2.75, "w": 5.5, "h": 3.75, "prompt": "Click to add text or a picture", "size": 18, "bullet": "bullet", "gap": 10 },
+        { "type": "body", "name": "Right heading", "x": 7.1, "y": 2.0, "w": 5.5, "h": 0.5, "prompt": "Heading", "size": 20, "bold": true, "color": "accent1", "anchor": "b" },
+        { "type": "obj", "name": "Right content", "x": 7.1, "y": 2.75, "w": 5.5, "h": 3.75, "prompt": "Click to add text or a picture", "size": 18, "bullet": "bullet", "gap": 10 }
+      ],
+      "sample": {
+        "Title": "Plants and animals get energy differently",
+        "Left heading": "Plants",
+        "Left content": [
+          "Make sugar from sunlight",
+          "Take in carbon dioxide by day",
+          "Stay in one place to grow"
+        ],
+        "Right heading": "Animals",
+        "Right content": [
+          "Eat plants or other animals",
+          "Breathe in oxygen",
+          "Move around to find food"
+        ]
+      }
+    },
+    {
+      "name": "Picture and text",
+      "decor": [
+        "holes"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 0.9, "w": 5.1, "h": 1.7, "prompt": "Click to add a title", "size": 34, "anchor": "b", "color": "tx2" },
+        { "type": "body", "name": "Text", "x": 1.1, "y": 2.95, "w": 5.1, "h": 3.4, "prompt": "Describe what the picture shows", "size": 18, "gap": 10 },
+        { "type": "pic", "name": "Picture", "x": 6.9, "y": 0, "w": 6.433, "h": 7.5, "prompt": "Click the icon to add a picture", "size": 16, "color": "tx1" }
+      ],
+      "shapes": [
+        { "shape": "rect", "x": 6.9, "y": 0, "w": 6.433, "h": 7.5, "fill": "bg2" }
+      ],
+      "sample": { "Title": "Look closely at a real leaf", "Text": [ "Hold the leaf up to the light and find its veins.", "Draw the pattern you see in your notebook." ] }
+    },
+    {
+      "name": "Three cards",
+      "decor": [
+        "holes"
+      ],
+      "footer": "accent5",
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 0.5, "w": 11.5, "h": 1.1, "prompt": "Click to add a title", "size": 34, "anchor": "b", "color": "tx2" },
+        { "type": "body", "name": "First heading", "x": 1.45, "y": 2.3, "w": 2.9, "h": 0.7, "prompt": "Heading", "size": 22, "font": "heading", "color": "tx2", "anchor": "b" },
+        { "type": "body", "name": "First text", "x": 1.45, "y": 3.2, "w": 2.9, "h": 2.0, "prompt": "Short explanation", "size": 18 },
+        { "type": "body", "name": "Second heading", "x": 5.4, "y": 2.3, "w": 2.9, "h": 0.7, "prompt": "Heading", "size": 22, "font": "heading", "color": "tx2", "anchor": "b" },
+        { "type": "body", "name": "Second text", "x": 5.4, "y": 3.2, "w": 2.9, "h": 2.0, "prompt": "Short explanation", "size": 18 },
+        { "type": "body", "name": "Third heading", "x": 9.35, "y": 2.3, "w": 2.9, "h": 0.7, "prompt": "Heading", "size": 22, "font": "heading", "color": "tx2", "anchor": "b" },
+        { "type": "body", "name": "Third text", "x": 9.35, "y": 3.2, "w": 2.9, "h": 2.0, "prompt": "Short explanation", "size": 18 }
+      ],
+      "shapes": [
+        {
+          "shape": "roundRect",
+          "x": 1.1,
+          "y": 2.0,
+          "w": 3.6,
+          "h": 3.5,
+          "fill": "bg2",
+          "adj": { "adj": 4000 }
+        },
+        {
+          "shape": "roundRect",
+          "x": 5.05,
+          "y": 2.0,
+          "w": 3.6,
+          "h": 3.5,
+          "fill": "bg2",
+          "adj": { "adj": 4000 }
+        },
+        {
+          "shape": "roundRect",
+          "x": 9.0,
+          "y": 2.0,
+          "w": 3.6,
+          "h": 3.5,
+          "fill": "bg2",
+          "adj": { "adj": 4000 }
+        }
+      ],
+      "sample": {
+        "Title": "Every plant needs three things",
+        "First heading": "Light",
+        "First text": "Gives the leaf energy to start making sugar.",
+        "Second heading": "Water",
+        "Second text": "Comes up from the soil through the roots and stem.",
+        "Third heading": "Air",
+        "Third text": "Brings in the carbon dioxide that becomes part of the sugar."
+      }
+    },
+    {
+      "name": "Big number",
+      "decor": [
+        "holes"
+      ],
+      "footer": "accent5",
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 0.5, "w": 11.5, "h": 1.1, "prompt": "Click to add a title", "size": 34, "anchor": "b", "color": "tx2" },
+        { "type": "body", "name": "Number", "x": 1.1, "y": 2.3, "w": 5.6, "h": 2.4, "prompt": "00%", "size": 120, "font": "heading", "color": "accent1", "anchor": "b" },
+        { "type": "body", "name": "Number label", "x": 1.1, "y": 4.95, "w": 5.2, "h": 1.3, "prompt": "What the number measures", "size": 20, "color": "tx2" },
+        { "type": "body", "name": "Explanation", "x": 7.5, "y": 2.65, "w": 4.6, "h": 3.2, "prompt": "Why it matters and where it comes from", "size": 18, "anchor": "ctr", "gap": 10 }
+      ],
+      "shapes": [
+        {
+          "shape": "roundRect",
+          "x": 7.1,
+          "y": 2.3,
+          "w": 5.5,
+          "h": 3.9,
+          "fill": "bg2",
+          "adj": { "adj": 4000 }
+        }
+      ],
+      "sample": {
+        "Title": "Our class seedling results",
+        "Number": "18",
+        "Number label": "of 24 seedlings by the window grew new leaves",
+        "Explanation": [
+          "Example data. Replace it with your own class results.",
+          "Ask: what was different about the six that did not grow?"
+        ]
+      }
+    },
+    {
+      "name": "Chart and takeaway",
+      "decor": [
+        "holes"
+      ],
+      "footer": "accent5",
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 0.5, "w": 11.5, "h": 1.1, "prompt": "Click to add a title", "size": 34, "anchor": "b", "color": "tx2" },
+        { "type": "chart", "name": "Chart", "x": 1.1, "y": 2.0, "w": 7.4, "h": 4.5, "prompt": "Click the icon to add a chart", "size": 16 },
+        { "type": "body", "name": "Takeaway", "x": 9.35, "y": 2.45, "w": 2.8, "h": 3.6, "prompt": "What should students notice?", "size": 20, "anchor": "ctr", "color": "tx2", "font": "heading" }
+      ],
+      "shapes": [
+        {
+          "shape": "roundRect",
+          "x": 8.9,
+          "y": 2.0,
+          "w": 3.7,
+          "h": 4.5,
+          "fill": "bg2",
+          "adj": { "adj": 4000 }
+        }
+      ],
+      "sample": {
+        "Title": "Seedlings near the window grew tallest",
+        "Chart": {
+          "categories": [
+            "Window",
+            "Desk",
+            "Shelf",
+            "Cupboard"
+          ],
+          "series": { "Height in cm (example data)": [ 14, 9, 6, 2 ] }
+        },
+        "Takeaway": "Less light meant shorter plants."
+      }
+    },
+    {
+      "name": "Quote",
+      "background": "bg2",
+      "decor": [
+        "holes-tint"
+      ],
+      "footer": "tx1",
+      "placeholders": [
+        { "type": "title", "name": "Quote", "x": 1.1, "y": 1.5, "w": 10.4, "h": 3.3, "prompt": "Add a quote or a question to discuss", "size": 40, "anchor": "b", "color": "tx2" },
+        { "type": "body", "name": "Source", "x": 1.1, "y": 5.1, "w": 10.4, "h": 0.6, "prompt": "Name or source", "size": 18, "color": "tx1" }
+      ],
+      "sample": { "Quote": "If a plant grew in the dark, where would its energy come from?", "Source": "Discuss with a partner for two minutes" }
+    },
+    {
+      "name": "Closing",
+      "background": "tx2",
+      "decor": [
+        "holes-dark",
+        "pencils"
+      ],
+      "placeholders": [
+        { "type": "title", "name": "Title", "x": 1.1, "y": 1.4, "w": 7.2, "h": 1.6, "prompt": "Closing message", "size": 44, "anchor": "b", "color": "bg1" },
+        { "type": "body", "name": "Next steps", "x": 1.1, "y": 3.4, "w": 7.2, "h": 2.6, "prompt": "Homework, reminders or contact details", "size": 20, "color": "bg2", "bullet": "bullet", "gap": 12 }
+      ],
+      "sample": { "Title": "Before next lesson", "Next steps": [ "Water your seedling", "Measure it and write down the height", "Bring one leaf from home" ] }
+    }
+  ]
+}

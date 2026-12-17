@@ -15,6 +15,19 @@ Edit an existing generated presentation. Reads the current PPTXGenJS code, appli
 
 **Prerequisite**: The presentation must be generated first using the `slide-generate` skill.
 
+## Which method to use
+
+If the presentation folder contains `deck.json`, it was filled through DeckCraft:
+
+1. Copy `deck.json` to `deck.json.bak`.
+2. Make only the requested changes in `deck.json`, following `shared/prompts/deck-rules.md`.
+3. Rebuild: `uv run shared/scripts/generate_deck.py build "{path in template.txt}" "{folder}/deck.json"`. The previous deck is kept as `output.pptx.bak`.
+4. Fix every `ERROR` and `PROBLEM`, look at the changed slides in `preview/`, and report.
+
+Rebuilding replaces `output.pptx`, so first ask whether the user edited that file by hand. Changes to fonts, colors or positions belong in the template, not in `deck.json`.
+
+If it contains `code.js` instead, follow the workflow below.
+
 ## Workflow
 
 ### Step 1 — Accept Input

@@ -1,3 +1,39 @@
+# slidekit
+
+> A modified copy of [anyideaz/pptx-skills](https://github.com/anyideaz/pptx-skills) that can also **create original templates**. The upstream repository has no license file. GitHub's terms allow public repositories to be forked on GitHub; other uses of the upstream code, such as publishing it elsewhere or relicensing it, need its author's permission.
+
+## Create a Template
+
+No `.pptx` to start from? Describe what you need:
+
+```
+/template-create
+A calm, minimalist template for primary school science lessons.
+```
+
+This produces a `.pptx` with one example slide per layout, a blank `.potx`, and a picture of every layout in `slide-workspace/designs/{name}/`. Each build checks for overlaps, text that does not fit, weak contrast and lost placeholders.
+
+Templates are built and rendered by [DeckCraft](https://github.com/storytold/deckcraft) through its command-line tool, which the Mac app does not include. Download `deckcraft-cli` from the DeckCraft release that matches your app and unzip it into `.tools/`, put it on your `PATH`, or point `DECKCRAFT_CLI` at it. Without it, a Python builder makes the same template, with previews on macOS only. `--engine python` forces that builder.
+
+`specs/classroom.json` is a finished example:
+
+```bash
+uv run shared/scripts/create_template.py specs/classroom.json
+```
+
+## Generate from a Template
+
+```
+/slide-generate
+Using slide-workspace/designs/classroom/classroom.potx, make 8 slides on the water cycle for Year 5.
+```
+
+DeckCraft fills the template's own layouts, so text, pictures, charts and tables stay in editable placeholders and follow the template. It works with any `.pptx` or `.potx` that has usable layouts, and `/slide-analyze` is not needed. The content is kept in `deck.json`, which `/slide-edit` changes before rebuilding.
+
+Without DeckCraft, or for templates without usable layouts, `/slide-generate` falls back to the original method described below, which does need `/slide-analyze` and draws fixed text boxes.
+
+---
+
 # Slide Agent — AI-Powered PowerPoint Generation
 
 Slide Agent generates complete PowerPoint presentations from your existing templates using natural language. Provide a `.pptx` template, describe the content, and the system produces a finished deck that preserves your brand's fonts, colors, layouts, and embedded imagery.
@@ -211,7 +247,7 @@ Required once per machine.
 |---|---|
 | [Claude Code](https://claude.ai/code) **or** [GitHub Copilot](https://github.com/features/copilot) (VS Code) | Latest |
 | [Node.js](https://nodejs.org/) | 18 or higher |
-| [Python](https://www.python.org/downloads/) | 3.10 or higher |
+| [uv](https://docs.astral.sh/uv/) (provides Python) | Latest |
 
 ### Install Dependencies
 
@@ -232,8 +268,8 @@ Setup typically completes in one to two minutes.
 ### Verify Installation
 
 ```bash
-node -e "require('pptxgenjs')"
-python -c "import pptx"
+(cd shared/scripts && node -e "require('pptxgenjs')")
+uv --version
 ```
 
 If neither command produces an error, the system is ready.
@@ -267,8 +303,8 @@ The primary output is `output.pptx`.
 
 | Issue | Resolution |
 |---|---|
-| Slash commands are not recognized | Ensure Claude Code or VS Code is opened from the `pptx-skills` project root. |
-| `python-pptx not found` | Re-run the setup script, or install manually: `pip install python-pptx Pillow`. |
+| Slash commands are not recognized | Ensure Claude Code or VS Code is opened from the `slidekit` project root. |
+| `python-pptx not found` | Start the script with `uv run`, not `python`. |
 | `pptxgenjs not found` | Run `npm install` inside `shared/scripts/`. |
 | Output `.pptx` fails to open | Re-run `/slide-generate`; the runtime auto-corrects common PPTX XML issues. |
 | Output style does not match the template | Confirm `/slide-analyze` was executed; review `guideline.md` for misinterpretations. |

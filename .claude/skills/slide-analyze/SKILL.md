@@ -49,9 +49,9 @@ slide-workspace/templates/{template-name}/original.pptx
 
 ### Step 4 — Check Dependencies
 
-Check that python-pptx is available:
+Check that `uv` is available (it installs the Python packages each script declares):
 ```bash
-python -c "import pptx" 2>/dev/null || python3 -c "import pptx" 2>/dev/null
+uv --version
 ```
 
 If the check fails, run the appropriate setup script:
@@ -62,14 +62,14 @@ If the check fails, run the appropriate setup script:
 
 Run the extraction script:
 ```bash
-python shared/scripts/extract_template.py \
+uv run shared/scripts/extract_template.py \
   "slide-workspace/templates/{template-name}/original.pptx" \
   "slide-workspace/templates/{template-name}/"
 ```
 
 Or on Windows:
 ```bash
-python shared/scripts/extract_template.py "slide-workspace/templates/{template-name}/original.pptx" "slide-workspace/templates/{template-name}/"
+uv run shared/scripts/extract_template.py "slide-workspace/templates/{template-name}/original.pptx" "slide-workspace/templates/{template-name}/"
 ```
 
 This produces:

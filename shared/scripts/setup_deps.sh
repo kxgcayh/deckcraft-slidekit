@@ -6,30 +6,16 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "=== Slide Deck Skills: Dependency Setup ==="
 
-# Check Python
-if command -v python3 &>/dev/null; then
-    PYTHON=python3
-elif command -v python &>/dev/null; then
-    PYTHON=python
-else
-    echo "ERROR: Python not found. Install Python 3.10+ from https://python.org" >&2
+# Check uv, which provides Python and the packages each script declares
+if ! command -v uv &>/dev/null; then
+    echo "ERROR: uv not found. Install it from https://docs.astral.sh/uv/" >&2
     exit 1
 fi
-echo "✓ Python: $($PYTHON --version)"
-
-# Install Python packages
-echo "Installing Python packages (python-pptx, Pillow, markitdown)..."
-$PYTHON -m pip install --user "python-pptx>=1.0.0" "Pillow>=10.0.0" "markitdown[all]>=0.1.0" --quiet
-if ! $PYTHON -c "import pptx" 2>/dev/null; then
-    echo "ERROR: python-pptx installation failed." >&2
-    exit 3
-fi
-echo "✓ python-pptx installed"
-if ! $PYTHON -c "import markitdown" 2>/dev/null; then
-    echo "ERROR: markitdown installation failed." >&2
-    exit 3
-fi
-echo "✓ markitdown installed"
+echo "✓ $(uv --version)"
+for script in extract_template convert_to_markdown create_template generate_deck; do
+    uv sync --quiet --script "$SCRIPT_DIR/$script.py" || exit 3
+done
+echo "✓ Python packages installed"
 
 # Check Node.js
 if ! command -v node &>/dev/null; then

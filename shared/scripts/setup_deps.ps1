@@ -4,37 +4,17 @@ $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 Write-Host "=== Slide Deck Skills: Dependency Setup ===" -ForegroundColor Cyan
 
-# Check Python
-$Python = $null
-foreach ($cmd in @("python", "python3")) {
-    if (Get-Command $cmd -ErrorAction SilentlyContinue) {
-        $Python = $cmd
-        break
-    }
-}
-if (-not $Python) {
-    Write-Host "ERROR: Python not found. Install Python 3.10+ from https://python.org" -ForegroundColor Red
+# Check uv, which provides Python and the packages each script declares
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+    Write-Host "ERROR: uv not found. Install it from https://docs.astral.sh/uv/" -ForegroundColor Red
     exit 1
 }
-Write-Host "✓ Python: $(& $Python --version)"
-
-# Install Python packages
-Write-Host "Installing Python packages (python-pptx, Pillow, markitdown)..."
-& $Python -m pip install --user "python-pptx>=1.0.0" "Pillow>=10.0.0" "markitdown[all]>=0.1.0" --quiet
-try {
-    & $Python -c "import pptx" 2>$null
-} catch {
-    Write-Host "ERROR: python-pptx installation failed." -ForegroundColor Red
-    exit 3
+Write-Host "✓ $(uv --version)"
+foreach ($script in @("extract_template", "convert_to_markdown", "create_template", "generate_deck")) {
+    uv sync --quiet --script (Join-Path $PSScriptRoot "$script.py")
+    if ($LASTEXITCODE -ne 0) { exit 3 }
 }
-Write-Host "✓ python-pptx installed"
-try {
-    & $Python -c "import markitdown" 2>$null
-} catch {
-    Write-Host "ERROR: markitdown installation failed." -ForegroundColor Red
-    exit 3
-}
-Write-Host "✓ markitdown installed"
+Write-Host "✓ Python packages installed"
 
 # Check Node.js
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {

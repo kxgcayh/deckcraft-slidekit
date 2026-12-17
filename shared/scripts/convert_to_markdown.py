@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["markitdown[all]>=0.1.0"]
+# ///
 """
 convert_to_markdown.py — Convert documents to Markdown using markitdown.
 
